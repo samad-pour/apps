@@ -1,14 +1,14 @@
 [README.md](https://github.com/user-attachments/files/37017393/README.md)
 # Apps
 
-[![Website](https://img.shields.io/badge/Website-Visit-blue)](https://samad-pour.github.io/Apps/)
+[![Website](https://img.shields.io/badge/Website-Visit-blue)](https://samad-pour.github.io/apps)
 [![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222222?logo=github)](https://pages.github.com/)
 
 A central directory for my mobile applications, providing app information and universal download links for iOS and Android.
 
 ## Website
 
-[**Browse all apps**](https://samad-pour.github.io/Apps/)
+[**Browse all apps**](https://samad-pour.github.io/apps)
 
 ## Features
 
@@ -25,10 +25,10 @@ Each app can be accessed using a single URL. Visitors on supported mobile device
 
 | App | Smart link |
 | --- | --- |
-| Wergêr | [Open](https://samad-pour.github.io/Apps/?app=werger) |
-| Outfit AI | [Open](https://samad-pour.github.io/Apps/?app=outfitai) |
-| PokerOdds | [Open](https://samad-pour.github.io/Apps/?app=pokerodds) |
-| Henbane Borine | [Open](https://samad-pour.github.io/Apps/?app=henbaneborine) |
+| Wergêr | [Open](https://samad-pour.github.io/apps/?app=werger) |
+| Outfit AI | [Open](https://samad-pour.github.io/apps/?app=outfitai) |
+| PokerOdds | [Open](https://samad-pour.github.io/apps/?app=pokerodds) |
+| Henbane Borine | [Open](https://samad-pour.github.io/apps/?app=henbaneborine) |
 
 ### URL parameters
 
