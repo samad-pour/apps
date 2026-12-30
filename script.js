@@ -1,0 +1,13 @@
+'use strict';
+const main = document.querySelector('#main');
+const params = new URLSearchParams(location.search);
+const appId = params.get('app');
+const apps = window.APPS;
+function el(tag, text, cls) { const node = document.createElement(tag); if(text) node.textContent=text; if(cls) node.className=cls; return node; }
+function appURL(app, landing=false) { const p = new URLSearchParams({app:app.id}); if(landing) p.set('redirect','false'); return './?'+p; }
+function icon(app) { const box=el('div',app.icon?'':app.symbol,'app-icon'); box.style.backgroundColor=app.color; if(app.icon){const img=el('img');img.src=app.icon;img.alt='';box.append(img);} return box; }
+function storeURL(app, os) { try { const u=new URL(app[os]); const host=os==='ios'?'apps.apple.com':'play.google.com'; return u.protocol==='https:' && u.hostname===host ? u.href:null; } catch {return null;} }
+function platform() { const ua=navigator.userAgent; if(/Android/i.test(ua)) return 'android'; if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)) return 'ios'; return null; }
+function home() { main.replaceChildren(); main.append(el('h1','Discover my apps'),el('p','Choose an app to learn more or download it.','muted')); const grid=el('div','','grid'); for(const app of apps){const card=el('article','','card');const link=el('a','','app-link');link.href=appURL(app,true);link.append(icon(app),el('h2',app.name),el('p',app.description,'muted'));card.append(link);const action=el('a','Get app →','action');action.href=appURL(app);card.append(action);grid.append(card);} main.append(grid); }
+function landing(app) { document.title=app.name+' | Apps';main.replaceChildren(); const back=el('a','← All apps','back');back.href='./';main.append(back);const panel=el('section','','landing');panel.append(icon(app),el('h1',app.name),el('p',app.description,'muted'));const stores=el('div','','stores');for(const [os,label] of [['ios','Download on the App Store'],['android','Get it on Google Play']]){const url=storeURL(app,os);const button=el(url?'a':'span',label,'store'+(url?'':' disabled'));if(url)button.href=url;else {button.setAttribute('aria-disabled','true');button.textContent=label+' · Not configured';}stores.append(button);}panel.append(stores);main.append(panel); }
+if(!appId){home();}else{const app=apps.find(a=>a.id===appId.toLowerCase());if(!app){main.replaceChildren(el('h1','App not found'));const back=el('a','Browse all apps');back.href='./';main.append(back);}else{landing(app);const forced=params.get('os');const os=forced==='ios'||forced==='android'?forced:platform();const url=os&&storeURL(app,os);if(params.get('redirect')!=='false'&&url){location.replace(url);}}}
